@@ -1,0 +1,29 @@
+CREATE DATABASE IF NOT EXISTS appdb;
+USE appdb;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  firstName VARCHAR(50) NOT NULL,
+  lastName VARCHAR(50) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('user', 'admin') NOT NULL DEFAULT 'user'
+);
+
+CREATE TABLE IF NOT EXISTS vacations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  destination VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  startDate DATE NOT NULL,
+  endDate DATE NOT NULL,
+  price DECIMAL(10, 2) NOT NULL,
+  imageFileName VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS likes (
+  userId INT NOT NULL,
+  vacationId INT NOT NULL,
+  PRIMARY KEY (userId, vacationId),
+  FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (vacationId) REFERENCES vacations(id) ON DELETE CASCADE
+);

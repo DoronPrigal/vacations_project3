@@ -1,0 +1,54 @@
+.ai-page {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ai-page h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.ai-subtitle {
+  color: #666;
+  margin-bottom: 1.75rem;
+}
+
+.ai-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ai-input {
+  flex: 1;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.ai-input:focus {
+  outline: none;
+  border-color: #1a73e8;
+}
+
+.ai-result {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 1.5rem;
+  border-left: 4px solid #1a73e8;
+}
+
+.ai-result h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+  color: #213547;
+}
+
+.ai-result p {
+  line-height: 1.7;
+  color: #444;
+  white-space: pre-line;
+}
