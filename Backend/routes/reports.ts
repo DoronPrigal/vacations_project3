@@ -28,7 +28,7 @@ router.get('/likes/csv', authMiddleware, adminMiddleware, async (req, res) => {
 
   const lines = ['Destination,Likes'];
   for (const row of rows as any[]) {
-    lines.push(`${row.destination},${row.likesCount}`);
+    lines.push(`"${row.destination}",${row.likesCount}`);
   }
 
   res.setHeader('Content-Type', 'text/csv');
